@@ -1,6 +1,5 @@
 package com.julian.createwarfare.gui;
 
-import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -1084,7 +1083,7 @@ public final class CWGuiBuilder {
                 net.neoforged.neoforge.network.handling.IPayloadContext context
         ) {
             context.enqueueWork(() ->
-                    Minecraft.getInstance().setScreen(CWGuiScreen.fromPayload(payload))
+                    ClientGuiPayloadHandler.handle(payload)
             );
         }
     }
